@@ -7,9 +7,11 @@ const resultElement = document.getElementById("resultElement");
 mySubmit.onclick = function () {
   let age = Number(myText.value);
 
-  if (age >= 100) {
+  if (myText.value.trim() === "" || Number.isNaN(age)) {
+    resultElement.textContent = "Vui lòng nhập tuổi hợp lệ.";
+  } else if (age >= 100) {
     resultElement.textContent = "Bạn quá lớn tuổi để vào trang này.";
-  } else if (age == 0) {
+  } else if (age === 0) {
     resultElement.textContent = "Bạn không thể vào. Bạn vừa mới sinh ra.";
   } else if (age >= 18) {
     resultElement.textContent = "Bạn đủ tuổi để vào trang web này.";
